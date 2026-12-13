@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Highway Rush 3D — Multiplayer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"></div>
+<header class="topbar">
+  <div class="brand">🏁 HIGHWAY <b>RUSH 3D</b></div>
+  <div class="online"><span class="dot"></span><span id="onlineCount">1</span> ONLINE</div>
+</header>
+<section class="hud">
+  <div class="stat"><small>SPEED</small><strong><span id="speed">0</span><small> km/h</small></strong></div>
+  <div class="stat"><small>DISTANCE</small><strong><span id="distance">0</span><small> m</small></strong></div>
+  <div class="stat"><small>BEST</small><strong id="best">0 m</strong></div>
+</section>
+<div class="side-panel">
+  <div class="panel-title">LIVE RACERS</div>
+  <div id="racerList"><div class="racer">Connecting…</div></div>
+</div>
+<div class="banner-ad" id="adBanner">
+  <span>ADVERTISEMENT SPACE</span>
+  <small>AdSense placement — add your approved publisher code here</small>
+</div>
+<div class="bottom-ui">
+  <div class="hint">← → / A D to steer · W / ↑ to accelerate · S / ↓ to brake</div>
+  <div class="controls">
+    <button id="leftBtn" aria-label="Steer left">◀</button>
+    <button id="gasBtn" class="gas" aria-label="Accelerate">▲</button>
+    <button id="rightBtn" aria-label="Steer right">▶</button>
+  </div>
+</div>
+<div id="startScreen" class="overlay">
+  <div class="start-card">
+    <div class="logo">🏎️</div>
+    <p class="eyebrow">REAL-TIME MULTIPLAYER</p>
+    <h1>HIGHWAY<br><span>RUSH 3D</span></h1>
+    <p class="sub">Race the endless highway. Dodge traffic. Beat your friends.</p>
+    <input id="playerName" maxlength="16" placeholder="Enter your racer name" value="Racer">
+    <div class="garage">
+      <div class="garage-title">CHOOSE YOUR CAR</div>
+      <div class="garage-options">
+        <button class="car-choice active" data-car="sport">Street Sport</button>
+        <button class="car-choice" data-car="super">Supercar</button>
+        <button class="car-choice" data-car="gt">Track GT</button>
+      </div>
+      <div id="selectedCarName">Street Sport selected</div>
+    </div>
+    <button id="startBtn">START RACING</button>
+    <small>Online play needs an active internet connection.</small>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="game.js"></script>
+<script>
+  const garageCars = {
+    sport: {name:"Street Sport", color:0xff3b30, style:"sport"},
+    super: {name:"Supercar", color:0xffc928, style:"super"},
+    gt: {name:"Track GT", color:0x168cff, style:"gt"}
+  };
+  document.querySelectorAll(".car-choice").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".car-choice").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      const car = garageCars[button.dataset.car];
+      if (window.selectGarageCar) window.selectGarageCar(car.name, car.color, car.style);
+      else window.addEventListener("load", () => window.selectGarageCar?.(car.name, car.color, car.style), {once:true});
+    });
+  });
+</script>
+</body>
+</html>
