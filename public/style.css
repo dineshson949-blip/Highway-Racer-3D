@@ -9,3 +9,11 @@
 @media(max-width:600px){.side-panel{top:145px;width:112px;right:8px}.hud{top:62px;left:8px;gap:5px}.stat{min-width:65px;padding:6px 8px}.stat strong{font-size:16px}.hint{max-width:45%;font-size:10px}.banner-ad{bottom:100px}.bottom-ui{padding:0 10px}.controls button{width:52px;height:52px}}
 
 .garage{margin:8px 0 12px;text-align:left}.garage-title{font:700 10px Orbitron,sans-serif;color:#ffcc33;letter-spacing:1px;margin-bottom:7px}.garage-options{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.garage-options .car-choice{padding:9px 3px;font:700 10px Rajdhani,sans-serif;letter-spacing:0;background:#14283b;color:#dce8f5;border:1px solid #ffffff24;border-radius:6px}.garage-options .car-choice.active{background:#ffbd32;color:#17100a;border-color:#ffdf83}.garage #selectedCarName{font-size:11px;color:#91a6bd;text-align:center;margin-top:5px}
+
+/* Premium garage and race HUD */
+.start-card{background:linear-gradient(145deg,#101f31f5,#07111ff5);border:1px solid #f4c45a55;box-shadow:0 24px 90px #000b,0 0 45px #e7a72a18}
+.start-card h1{ text-shadow:0 4px 24px #0009; }
+.garage-options .car-choice{min-height:42px;font-size:11px}
+.topbar{background:linear-gradient(#06101df2,transparent)}
+.stat{border-color:#f4c45a35;box-shadow:0 8px 24px #0003}
+.banner-ad{background:#071321cc;border-color:#f4c45a55}

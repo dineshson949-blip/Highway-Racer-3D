@@ -28,3 +28,9 @@ This is a multiplayer foundation: players can see other connected racers and the
 ## Garage and advertising notes
 The start screen now includes three selectable fictional car classes: Street Sport, Supercar, and Track GT. These are original low-poly game models, not licensed BMW, Lamborghini, or Ferrari models/logos.
 The ad banner is a placeholder only. Insert the exact AdSense code from your approved AdSense account after the website meets Google's current eligibility and policy requirements. Ads are not active by default.
+
+## Visual upgrade (V3)
+- Rebuilt the cars with shaped bodywork, glass cabin, alloy wheels, lights, mirrors, side skirts and aerodynamic details.
+- Added a city boulevard environment with towers, windows, streetlights, palms, road shoulders and improved lighting/fog.
+- Increased rendering quality while limiting pixel ratio for mobile performance.
+Note: models are original procedural 3D game assets, not official licensed BMW, Ferrari or Lamborghini models. For photorealistic branded cars, licensed 3D assets must be sourced and their usage rights verified.
